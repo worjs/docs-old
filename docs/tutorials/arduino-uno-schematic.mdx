@@ -1,0 +1,531 @@
+---
+title: 'Arduino Uno Schematic'
+description: 'Create a schematic-only Arduino Uno style development board'
+icon: 'code'
+---
+
+## Overview
+
+This tutorial builds an Arduino Uno style schematic in tscircuit. The design is
+schematic-only, so it focuses on the electrical blocks you expect to see on an
+Uno-compatible board:
+
+- ATmega328P microcontroller
+- USB-to-serial interface
+- 5V and 3.3V power rails
+- Reset and auto-reset circuit
+- 16MHz clock
+- Digital, analog, power, and ICSP headers
+
+Open [snippets.tscircuit.com](https://snippets.tscircuit.com), create a new
+snippet, and paste the full circuit below.
+
+## Full Snippet
+
+```tsx
+export default () => {
+  return (
+    <board width="92mm" height="68mm">
+      <chip
+        name="U1"
+        manufacturerPartNumber="ATMEGA328P-PU"
+        schX={0}
+        schY={0}
+        schWidth={3.2}
+        schHeight={6.8}
+        schPinSpacing={0.35}
+        schPortArrangement={{
+          leftSide: {
+            pins: [
+              "pin1",
+              "pin2",
+              "pin3",
+              "pin4",
+              "pin5",
+              "pin6",
+              "pin9",
+              "pin10",
+              "pin19",
+              "pin18",
+              "pin17",
+              "pin16",
+              "pin15",
+              "pin14",
+            ],
+            direction: "top-to-bottom",
+          },
+          rightSide: {
+            pins: [
+              "pin23",
+              "pin24",
+              "pin25",
+              "pin26",
+              "pin27",
+              "pin28",
+              "pin11",
+              "pin12",
+              "pin13",
+              "pin7",
+              "pin20",
+              "pin21",
+              "pin8",
+              "pin22",
+            ],
+            direction: "top-to-bottom",
+          },
+        }}
+        pinLabels={{
+          pin1: "RESET",
+          pin2: "D0/RX",
+          pin3: "D1/TX",
+          pin4: "D2",
+          pin5: "D3",
+          pin6: "D4",
+          pin7: "VCC",
+          pin8: "GND",
+          pin9: "XTAL1",
+          pin10: "XTAL2",
+          pin11: "D5",
+          pin12: "D6",
+          pin13: "D7",
+          pin14: "D8",
+          pin15: "D9",
+          pin16: "D10/SS",
+          pin17: "D11/MOSI",
+          pin18: "D12/MISO",
+          pin19: "D13/SCK",
+          pin20: "AVCC",
+          pin21: "AREF",
+          pin22: "GND",
+          pin23: "A0",
+          pin24: "A1",
+          pin25: "A2",
+          pin26: "A3",
+          pin27: "A4/SDA",
+          pin28: "A5/SCL",
+        }}
+      />
+
+      <chip
+        name="U2"
+        manufacturerPartNumber="CH340C"
+        schX={-8}
+        schY={0}
+        schWidth={2.2}
+        schHeight={3.8}
+        schPinSpacing={0.35}
+        schPortArrangement={{
+          leftSide: {
+            pins: ["pin1", "pin2", "pin3", "pin4"],
+            direction: "top-to-bottom",
+          },
+          rightSide: {
+            pins: ["pin5", "pin6", "pin7", "pin8"],
+            direction: "top-to-bottom",
+          },
+        }}
+        pinLabels={{
+          pin1: "VCC",
+          pin2: "GND",
+          pin3: "UD+",
+          pin4: "UD-",
+          pin5: "TXD",
+          pin6: "RXD",
+          pin7: "DTR",
+          pin8: "V3",
+        }}
+      />
+
+      <chip
+        name="J1"
+        manufacturerPartNumber="USB-B"
+        schX={-13}
+        schY={0}
+        schWidth={1.8}
+        schHeight={2.6}
+        schPinSpacing={0.35}
+        schPortArrangement={{
+          rightSide: {
+            pins: ["pin1", "pin2", "pin3", "pin4"],
+            direction: "top-to-bottom",
+          },
+        }}
+        pinLabels={{
+          pin1: "VBUS",
+          pin2: "D-",
+          pin3: "D+",
+          pin4: "GND",
+        }}
+      />
+
+      <chip
+        name="U3"
+        manufacturerPartNumber="NCP1117ST50T3G"
+        schX={-8}
+        schY={-5}
+        schWidth={2}
+        schHeight={1.6}
+        schPinSpacing={0.4}
+        schPortArrangement={{
+          leftSide: { pins: ["pin1"], direction: "top-to-bottom" },
+          rightSide: { pins: ["pin3"], direction: "top-to-bottom" },
+          bottomSide: { pins: ["pin2"], direction: "left-to-right" },
+        }}
+        pinLabels={{
+          pin1: "VIN",
+          pin2: "GND",
+          pin3: "5V",
+        }}
+      />
+
+      <chip
+        name="U4"
+        manufacturerPartNumber="LP2985-33DBVR"
+        schX={-4}
+        schY={-5}
+        schWidth={2}
+        schHeight={1.6}
+        schPinSpacing={0.4}
+        schPortArrangement={{
+          leftSide: { pins: ["pin1"], direction: "top-to-bottom" },
+          rightSide: { pins: ["pin5"], direction: "top-to-bottom" },
+          bottomSide: { pins: ["pin2"], direction: "left-to-right" },
+        }}
+        pinLabels={{
+          pin1: "IN",
+          pin2: "GND",
+          pin5: "3V3",
+        }}
+      />
+
+      <chip
+        name="J2"
+        schX={6}
+        schY={3.2}
+        schWidth={1.8}
+        schHeight={5.2}
+        schPinSpacing={0.35}
+        schPortArrangement={{
+          leftSide: {
+            pins: [
+              "pin1",
+              "pin2",
+              "pin3",
+              "pin4",
+              "pin5",
+              "pin6",
+              "pin7",
+              "pin8",
+              "pin9",
+              "pin10",
+            ],
+            direction: "top-to-bottom",
+          },
+        }}
+        pinLabels={{
+          pin1: "D0/RX",
+          pin2: "D1/TX",
+          pin3: "D2",
+          pin4: "D3",
+          pin5: "D4",
+          pin6: "D5",
+          pin7: "D6",
+          pin8: "D7",
+          pin9: "D8",
+          pin10: "D9",
+        }}
+      />
+
+      <chip
+        name="J3"
+        schX={6}
+        schY={-2.3}
+        schWidth={1.8}
+        schHeight={4}
+        schPinSpacing={0.35}
+        schPortArrangement={{
+          leftSide: {
+            pins: ["pin1", "pin2", "pin3", "pin4", "pin5", "pin6", "pin7", "pin8"],
+            direction: "top-to-bottom",
+          },
+        }}
+        pinLabels={{
+          pin1: "D10/SS",
+          pin2: "D11/MOSI",
+          pin3: "D12/MISO",
+          pin4: "D13/SCK",
+          pin5: "GND",
+          pin6: "AREF",
+          pin7: "SDA",
+          pin8: "SCL",
+        }}
+      />
+
+      <chip
+        name="J4"
+        schX={6}
+        schY={-6.5}
+        schWidth={1.8}
+        schHeight={3.2}
+        schPinSpacing={0.35}
+        schPortArrangement={{
+          leftSide: {
+            pins: ["pin1", "pin2", "pin3", "pin4", "pin5", "pin6"],
+            direction: "top-to-bottom",
+          },
+        }}
+        pinLabels={{
+          pin1: "A0",
+          pin2: "A1",
+          pin3: "A2",
+          pin4: "A3",
+          pin5: "A4/SDA",
+          pin6: "A5/SCL",
+        }}
+      />
+
+      <chip
+        name="J5"
+        schX={-0.5}
+        schY={-6.5}
+        schWidth={2.1}
+        schHeight={2.4}
+        schPinSpacing={0.35}
+        schPortArrangement={{
+          leftSide: { pins: ["pin1", "pin3", "pin5"], direction: "top-to-bottom" },
+          rightSide: { pins: ["pin2", "pin4", "pin6"], direction: "top-to-bottom" },
+        }}
+        pinLabels={{
+          pin1: "MISO",
+          pin2: "5V",
+          pin3: "SCK",
+          pin4: "MOSI",
+          pin5: "RESET",
+          pin6: "GND",
+        }}
+      />
+
+      <chip
+        name="J6"
+        schX={2.5}
+        schY={-6.5}
+        schWidth={1.8}
+        schHeight={3.2}
+        schPinSpacing={0.35}
+        schPortArrangement={{
+          leftSide: {
+            pins: ["pin1", "pin2", "pin3", "pin4", "pin5", "pin6"],
+            direction: "top-to-bottom",
+          },
+        }}
+        pinLabels={{
+          pin1: "RESET",
+          pin2: "3V3",
+          pin3: "5V",
+          pin4: "GND",
+          pin5: "GND",
+          pin6: "VIN",
+        }}
+      />
+
+      <chip
+        name="J7"
+        manufacturerPartNumber="DC_BARREL_JACK"
+        schX={-12}
+        schY={-5}
+        schWidth={1.6}
+        schHeight={1.8}
+        schPinSpacing={0.35}
+        schPortArrangement={{
+          rightSide: { pins: ["pin1", "pin2"], direction: "top-to-bottom" },
+        }}
+        pinLabels={{
+          pin1: "VIN",
+          pin2: "GND",
+        }}
+      />
+
+      <chip
+        name="Y1"
+        manufacturerPartNumber="16MHZ_CRYSTAL"
+        schX={-2.7}
+        schY={3.2}
+        schWidth={1.4}
+        schHeight={1}
+        schPinSpacing={0.3}
+        schPortArrangement={{
+          leftSide: { pins: ["pin1"], direction: "top-to-bottom" },
+          rightSide: { pins: ["pin2"], direction: "top-to-bottom" },
+        }}
+        pinLabels={{
+          pin1: "XTAL1",
+          pin2: "XTAL2",
+        }}
+      />
+
+      <resistor name="R1" resistance="10k" footprint="0603" schX={-3.4} schY={5.4} />
+      <resistor name="R2" resistance="1k" footprint="0603" schX={-4.8} schY={0.4} />
+      <resistor name="R3" resistance="1k" footprint="0603" schX={-4.8} schY={-0.4} />
+      <resistor name="R4" resistance="1k" footprint="0603" schX={2.8} schY={-1.5} />
+      <resistor name="R5" resistance="1k" footprint="0603" schX={-10.5} schY={2.8} />
+
+      <capacitor name="C1" capacitance="22pF" footprint="0603" schX={-3.8} schY={2.1} />
+      <capacitor name="C2" capacitance="22pF" footprint="0603" schX={-1.6} schY={2.1} />
+      <capacitor name="C3" capacitance="100nF" footprint="0603" schX={1.8} schY={-0.7} />
+      <capacitor name="C4" capacitance="10uF" footprint="0805" schX={-9.2} schY={-3.7} />
+      <capacitor name="C5" capacitance="10uF" footprint="0805" schX={-6.7} schY={-3.7} />
+      <capacitor name="C6" capacitance="100nF" footprint="0603" schX={-4.9} schY={-3.7} />
+      <capacitor name="C7" capacitance="100nF" footprint="0603" schX={-3.4} schY={4.4} />
+
+      <led name="D1" color="yellow" footprint="0603" schX={3.9} schY={-1.5} />
+      <led name="D2" color="green" footprint="0603" schX={-9.3} schY={2.8} />
+
+      <chip
+        name="SW1"
+        manufacturerPartNumber="RESET_SWITCH"
+        schX={-1.3}
+        schY={5.4}
+        schWidth={1.2}
+        schHeight={0.9}
+        schPinSpacing={0.3}
+        schPortArrangement={{
+          leftSide: { pins: ["pin1"], direction: "top-to-bottom" },
+          rightSide: { pins: ["pin2"], direction: "top-to-bottom" },
+        }}
+        pinLabels={{
+          pin1: "RESET",
+          pin2: "GND",
+        }}
+      />
+
+      <trace from=".J7 .pin1" to="net.VIN" />
+      <trace from=".J7 .pin2" to="net.GND" />
+      <trace from=".J1 .pin1" to="net.USB_5V" />
+      <trace from=".J1 .pin2" to=".U2 .pin4" />
+      <trace from=".J1 .pin3" to=".U2 .pin3" />
+      <trace from=".J1 .pin4" to="net.GND" />
+
+      <trace from="net.VIN" to=".U3 .pin1" />
+      <trace from=".U3 .pin2" to="net.GND" />
+      <trace from=".U3 .pin3" to="net.5V" />
+      <trace from=".U4 .pin1" to="net.5V" />
+      <trace from=".U4 .pin2" to="net.GND" />
+      <trace from=".U4 .pin5" to="net.3V3" />
+      <trace from=".J6 .pin2" to="net.3V3" />
+      <trace from=".J6 .pin3" to="net.5V" />
+      <trace from=".J6 .pin4" to="net.GND" />
+      <trace from=".J6 .pin5" to="net.GND" />
+      <trace from=".J6 .pin6" to="net.VIN" />
+
+      <trace from=".U1 .pin7" to="net.5V" />
+      <trace from=".U1 .pin20" to="net.5V" />
+      <trace from=".U1 .pin8" to="net.GND" />
+      <trace from=".U1 .pin22" to="net.GND" />
+      <trace from=".U2 .pin1" to="net.5V" />
+      <trace from=".U2 .pin2" to="net.GND" />
+      <trace from=".C3 .pos" to="net.5V" />
+      <trace from=".C3 .neg" to="net.GND" />
+
+      <trace from=".U1 .pin1" to="net.RESET" />
+      <trace from=".J5 .pin5" to="net.RESET" />
+      <trace from=".J6 .pin1" to="net.RESET" />
+      <trace from=".R1 .pin1" to="net.5V" />
+      <trace from=".R1 .pin2" to="net.RESET" />
+      <trace from=".SW1 .pin1" to="net.RESET" />
+      <trace from=".SW1 .pin2" to="net.GND" />
+      <trace from=".U2 .pin7" to=".C7 .pos" />
+      <trace from=".C7 .neg" to="net.RESET" />
+
+      <trace from=".U1 .pin9" to=".Y1 .pin1" />
+      <trace from=".U1 .pin10" to=".Y1 .pin2" />
+      <trace from=".C1 .pos" to=".Y1 .pin1" />
+      <trace from=".C1 .neg" to="net.GND" />
+      <trace from=".C2 .pos" to=".Y1 .pin2" />
+      <trace from=".C2 .neg" to="net.GND" />
+
+      <trace from=".U2 .pin5" to=".R2 .pin1" />
+      <trace from=".R2 .pin2" to="net.D0_RX" />
+      <trace from=".U2 .pin6" to=".R3 .pin1" />
+      <trace from=".R3 .pin2" to="net.D1_TX" />
+      <trace from=".U1 .pin2" to="net.D0_RX" />
+      <trace from=".U1 .pin3" to="net.D1_TX" />
+
+      <trace from=".J2 .pin1" to="net.D0_RX" />
+      <trace from=".J2 .pin2" to="net.D1_TX" />
+      <trace from=".J2 .pin3" to=".U1 .pin4" />
+      <trace from=".J2 .pin4" to=".U1 .pin5" />
+      <trace from=".J2 .pin5" to=".U1 .pin6" />
+      <trace from=".J2 .pin6" to=".U1 .pin11" />
+      <trace from=".J2 .pin7" to=".U1 .pin12" />
+      <trace from=".J2 .pin8" to=".U1 .pin13" />
+      <trace from=".J2 .pin9" to=".U1 .pin14" />
+      <trace from=".J2 .pin10" to=".U1 .pin15" />
+
+      <trace from=".J3 .pin1" to=".U1 .pin16" />
+      <trace from=".J3 .pin2" to=".U1 .pin17" />
+      <trace from=".J3 .pin3" to=".U1 .pin18" />
+      <trace from=".J3 .pin4" to=".U1 .pin19" />
+      <trace from=".J3 .pin5" to="net.GND" />
+      <trace from=".J3 .pin6" to=".U1 .pin21" />
+      <trace from=".J3 .pin7" to=".U1 .pin27" />
+      <trace from=".J3 .pin8" to=".U1 .pin28" />
+
+      <trace from=".J4 .pin1" to=".U1 .pin23" />
+      <trace from=".J4 .pin2" to=".U1 .pin24" />
+      <trace from=".J4 .pin3" to=".U1 .pin25" />
+      <trace from=".J4 .pin4" to=".U1 .pin26" />
+      <trace from=".J4 .pin5" to=".U1 .pin27" />
+      <trace from=".J4 .pin6" to=".U1 .pin28" />
+
+      <trace from=".J5 .pin1" to=".U1 .pin18" />
+      <trace from=".J5 .pin2" to="net.5V" />
+      <trace from=".J5 .pin3" to=".U1 .pin19" />
+      <trace from=".J5 .pin4" to=".U1 .pin17" />
+      <trace from=".J5 .pin6" to="net.GND" />
+
+      <trace from=".R4 .pin1" to=".U1 .pin19" />
+      <trace from=".R4 .pin2" to=".D1 .pos" />
+      <trace from=".D1 .neg" to="net.GND" />
+      <trace from=".R5 .pin1" to="net.5V" />
+      <trace from=".R5 .pin2" to=".D2 .pos" />
+      <trace from=".D2 .neg" to="net.GND" />
+      <trace from=".C4 .pos" to="net.VIN" />
+      <trace from=".C4 .neg" to="net.GND" />
+      <trace from=".C5 .pos" to="net.5V" />
+      <trace from=".C5 .neg" to="net.GND" />
+      <trace from=".C6 .pos" to="net.3V3" />
+      <trace from=".C6 .neg" to="net.GND" />
+    </board>
+  )
+}
+```
+
+## Design Notes
+
+The schematic is split into the same functional areas as a typical Uno:
+
+- `U1` is the ATmega328P. Its digital pins, analog pins, SPI pins, reset pin,
+  clock pins, and power pins are all exposed.
+- `U2` is a CH340C USB-to-serial bridge. It connects the USB data pins to the
+  serial bridge and routes `TXD`, `RXD`, and `DTR` to the microcontroller.
+- `U3` and `U4` create the `5V` and `3V3` rails.
+- `Y1`, `C1`, and `C2` form the 16MHz clock circuit.
+- `R1`, `SW1`, and `C7` form the reset and auto-reset circuit used by the
+  bootloader.
+- `J2`, `J3`, `J4`, `J5`, and `J6` expose the digital, analog, ICSP, and power
+  header signals.
+
+## Schematic-Only Scope
+
+This example intentionally does not tune footprints or board placement. It is a
+reference schematic that can be extended later with exact connector footprints,
+mechanical dimensions, and PCB layout constraints.
+
+## Next Steps
+
+Try extending this schematic with:
+
+- USB ESD protection
+- A power-source selector circuit between USB and barrel-jack input
+- Exact Arduino R3 header spacing
+- A full PCB layout with mounting holes
